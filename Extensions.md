@@ -200,6 +200,71 @@ This is a simple version of `GetLanguageVariants` that only returns the relation
 **Note:**
 This method is intended for use on multi-lingual sites where each language has its own set of nodes (e.g. Home, Home - DE, Home - FR), rather than a single set of nodes that use Umbraco's variant properties.
 
+# Link Extensions
+A number of extensions to handle the rendering of links in various formats.
+
+## GetLink
+**Description:** Displays a link anchor tag from a `Link` property.\
+Only renders when the link is actually populated in the CMS (using the Single URL Picker field). Will also render the `target` attribute if that is set for the link.\
+Has an optional parameter to provide the CSS class(es) to be added to the `a` tag.
+
+**Examples**:
+
+Render a standard link:
+```razor
+@Model.Link.GetLink(cssClass: "button") // if the markup provided was something like: <a href="#" class="button">Lorem Ipsum</a>
+```
+
+## GetLinkUrl
+**Description:** Displays a link url if it is set.\
+Only renders when the link is actually populated in the CMS (using the Single URL Picker field).
+
+**Examples**:
+
+A static asset image that is surrounded by a customisable link (so link name isn't used):
+```razor
+<a href="@Model.FacebookLink.GetLinkUrl()">
+  <img src="/assets/img/social-facebook-white.svg">
+<a/>
+```
+
+## SurroundWithLink
+**Description:** Surrounds a HtmlString or string with a link tag.\
+If link is not defined then only the HtmlString or string will display.\
+Has an optional parameter to provide the CSS class(es) to be added to the `a` tag.
+
+**Examples:**
+
+Wrap heading text in a link:
+```razor
+<h2>@Model.Heading.SurroundWithLink(Model.Link)</h2> // renders as <h2><a href="...">Lorem Ipsum</a></h2>
+```
+
+Wrap image in a link:
+```razor
+@Model.Image.GetCroppedImage("300x400").SurroundWithLink(Model.Link) // renders as <a href="..."><img src="..."></a>
+```
+
+Wrap static image in a link:
+```razor
+@Html.Raw("<img src=\"/assets/img/social-facebook-white.svg\">").SurroundWithLink(Model.Link) // renders as <a href="..."><img src="..."></a>
+```
+
+## IsValidLink
+**Description:** Verifies that the Link in the picker is set and that the page it links to is published (if it's not an external link).\
+
+**Examples:**
+
+Conditionally render a link with a wrapping `div`:
+```razor
+@if (Model.Link.IsValidLink())
+{
+  <div class="cta">
+    @Model.Link.GetLink()
+  </div>
+}
+```
+
 # Media Extensions
 
 # Partial View Extensions
