@@ -63,6 +63,38 @@ Render child nodes in two separate columns:
 ```
 
 # Configuration Extensions
+A number of extension methods that is used to retrieve configuration settings (i.e. `WebsiteSettings` node) for a site.
+
+## GetAuxiliaryContent
+**Description:** Gets the strongly typed auxiliary content (e.g. website settings or website components) for the current site.\
+It uses generic types to pass in the composition interface of the auxiliary folders properties, and the type of the document type to return.\
+The `Func` parameter passed in should return the property where the auxiliary folder is selected (using an MNTP).
+
+**Examples:**
+
+Get the website settings node for the current site and use some settings:
+```c#
+var websiteSettings = Model.GetAuxiliaryContent<IAuxiliaryFolders, WebsiteSettings>(s => s.WebsiteSettings);
+
+foreach (var item in websiteSettings.HeaderNavigation)
+{
+ ...
+}
+```
+
+**Note:** There is also a second `GetAuxiliaryContent` method without the generic parameters, but that is only there for legacy reasons and shouldn't be used.
+
+## GetAssignedContentItem
+**Description:** Gets the page being browsed by the user.
+
+**Examples:**
+
+Get the current page node:
+```c#
+var currentPage = ConfigurationExtensions.GetAssignedContentItem();
+```
+
+**Note:** This method is not really used anymore and it's generally better to use the built-in property from Umbraco: `Umbraco.AssignedContentItem`.
 
 # Date Extensions
 
