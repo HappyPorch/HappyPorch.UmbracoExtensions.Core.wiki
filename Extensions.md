@@ -445,5 +445,58 @@ Add hash as querystring to static CSS bundle file:
 ```
 
 # Url Extensions
+A number of extension methods for formatting URLs.
+
+## SetUrlParameter
+**Description:** Sets a query parameter in the provided URL.
+
+**Examples:**
+
+Add `page` querystring to URL:
+```razor
+@(Request.Url.ToString().SetUrlParameter("page", page - 1)) // renders as "https://www.example.com/my-page?page=2
+```
+
+## ToAbsoluteUrl
+**Description:** Turns relative URL into an absolute URL using the current request host.
+
+**Examples:**
+
+Turn relative URL for OGP image to absolute URL:
+```razor
+<meta property="og:image" content="@(ogpGraphImage?.GetCroppedImageUrl("1200x1200").ToAbsoluteUrl())" /> // renders as "https://www.example.com/media/123454/ogp.jpg?width=1200&height=1200&quality=70"
+```
+
+## UrlAbsoluteWithParameters
+**Description:** Gets the absolute url of this page along with some query string parameters.\
+This is useful when e.g. when we want to keep the page parameter on the canonical url of a page.
+
+**Examples:**
+
+Set canonical URL with `page` parameter:
+```razor
+<link rel="canonical" href="@Request.UrlAbsoluteWithParameters({ $"page={currentPage}" })" /> // render href as https://www.example.com/my-page?page=1
+```
+
+## SetParameter
+**Description:** Updates a parameter in the query string. Adds the parameter if it doesn't exist.\
+Same functionality as `SetUrlParameter`, but this applies to a `Uri` object instead.
+
+**Examples:**
+
+Add `page` querystring to URL:
+```razor
+@Request.Url.SetParameter("page", page - 1) // renders as "https://www.example.com/my-page?page=2
+```
+
+## SetOnlyParameter
+**Description:** Clears the existing query string and adds a single parameter to it.
+
+**Examples:**
+
+Get URL with a `category` filter parameter (clearing any previous filter parameters from the current request URL):
+```razor
+@Request.Url.SetOnlyParameter("category", category) // renders as "https://www.example.com/my-page?category=lorem
+```
 
 # ViewDataDictionary Extensions
