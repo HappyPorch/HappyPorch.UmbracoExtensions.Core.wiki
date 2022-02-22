@@ -500,3 +500,32 @@ Get URL with a `category` filter parameter (clearing any previous filter paramet
 ```
 
 # ViewDataDictionary Extensions
+Some extension methods to modify the `ViewData` object when passed between views.
+
+## Clone
+**Description:** Clones the existing `ViewDataDictionary` into a new object.
+
+**Examples:**
+
+Create a cloned `ViewData` object to extend and pass into a partial view:
+```razor
+@{
+  var viewData = ViewData.Clone().Extend(new KeyValuePair<string, object>("IsFooter", true));
+}
+
+@Html.Partial("Footer", websiteSettings, viewData)
+```
+
+## Extend
+**Description:** Extends the existing ViewDataDictionary with the specified items.
+
+**Examples:**
+
+Extend `ViewData` object to before passing it into a partial view:
+```razor
+@{
+  var viewData = ViewData.Clone().Extend(new KeyValuePair<string, object>("IsFooter", true));
+}
+
+@Html.Partial("Footer", websiteSettings, viewData)
+```
