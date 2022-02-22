@@ -229,7 +229,7 @@ A static asset image that is surrounded by a customisable link (so link name isn
 ```
 
 ## SurroundWithLink
-**Description:** Surrounds a HtmlString or string with a link tag.\
+**Description:** Surrounds a HtmlString or string with a link anchor tag from a `Link` property.\
 If link is not defined then only the HtmlString or string will display.\
 Has an optional parameter to provide the CSS class(es) to be added to the `a` tag.
 
@@ -262,6 +262,26 @@ Conditionally render a link with a wrapping `div`:
   <div class="cta">
     @Model.Link.GetLink()
   </div>
+}
+```
+
+## LinkBuilderCustomisation
+**Description:** Event delegates used to customise the links from a project.\
+Can be initialised from a `UserComponent` class in the consuming project.\
+When set it will be run for every `GetLink` and `SurroundWithLink` call.
+
+**Examples:**
+
+Add a `rel` attribute to all external links:
+```c#
+LinkExtensions.OnLinkBuilderCustomisation += LinkExtensions_OnLinkBuilderCustomisation;
+ 
+private void LinkExtensions_OnLinkBuilderCustomisation(TagBuilder tagBuilder, Link link = null, string url = null, string target = null)
+{
+  if (link?.Target == "_blank")
+  {
+    tagBuilder.MergeAttribute("rel", "nofollow");
+  }
 }
 ```
 
