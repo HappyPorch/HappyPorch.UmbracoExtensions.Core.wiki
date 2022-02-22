@@ -266,6 +266,69 @@ Conditionally render a link with a wrapping `div`:
 ```
 
 # Media Extensions
+Extension methods to control the rendering of Media items.
+
+## GetCroppedImageUrl
+**Description:** Gets the crop URL for the media item using the website's image quality setting (set in Website Settings).\
+Returns `null` when no image is chosen in the CMS (Media Picker).
+
+**Examples:**
+
+Get the cropped image URL for a background image:
+```razor
+<div style="background-image: url('@Model.Image.GetCroppedImageUrl("300x400")');">
+</div>
+```
+
+## GetCroppedImage
+**Description:** Gets the `img` tag with the cropped media item using its alternative text and website's image quality setting (set in Website Settings).\
+Won't render when no image is chosen in the CMS (Media Picker).
+Works for images (JPEG, PNG) and SVG.\
+Has optional parameters to pass in CSS class(es) and HTML attributes that should be addded to the `img` tag.
+
+**Examples:**
+
+Render image:
+```razor
+@Model.Image.GetCroppedImage("300x400") // renders as <img src="/media/34324/test.jpg?width=300&height=400&quality=70" alt="Lorem Ipsum >
+```
+
+Render image with CSS c;ass:
+```razor
+@Model.Image.GetCroppedImage("300x400", "grid-img") // renders as <img src="/media/34324/test.jpg?width=300&height=400&quality=70" alt="Lorem Ipsum class="grid-img" >
+```
+
+Render image with additional HTML attributes:
+```razor
+@Model.Image.GetCroppedImage("300x400", htmlAttributes: { data_test = "dolor" }) // renders as <img src="/media/34324/test.jpg?width=300&height=400&quality=70" alt="Lorem Ipsum data-test="dolor" >
+```
+
+## GetImage
+**Description:** Gets the `img` tag with the media item using its alternative text and website's image quality setting and no cropping.\
+Same functionality and parameters as `GetCroppedImage`, but won't crop the image.
+
+**Examples:**
+
+Render image:
+```razor
+@Model.Image.GetImage() // renders as <img src="/media/34324/test.jpg?quality=70" alt="Lorem Ipsum >
+```
+
+**Note:** should be used for images that can be chosen in the CMS, but should not be cropped (most often logo SVGs).
+
+## GetImageUrl
+**Description:** Gets the crop URL for the media item using the website's image quality setting and no cropping.\
+Same functionality and parameters as `GetCroppedImageUrl`, but won't crop the image.
+
+**Examples:**
+
+Render image URL:
+```razor
+<div data-map-marker-url="@Model.MarkerImage.GetImageUrl()">
+</div>
+```
+
+**Note:** should be used for images that can be chosen in the CMS, but should not be cropped (most often background or map marker SVGs).
 
 # Partial View Extensions
 
