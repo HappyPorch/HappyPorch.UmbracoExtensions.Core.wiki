@@ -5,7 +5,7 @@ There is also an [accompanying package](https://www.nuget.org/packages/Happyporc
 
 * Components
 * Controllers
-* [Extensions](/extensions)
+* [[Extensions|Extensions]]
 * Property Editors
 * ReCaptcha
 * Services
