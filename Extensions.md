@@ -351,6 +351,31 @@ Render image URL:
 **Note:** should be used for images that can be chosen in the CMS, but should not be cropped (most often background or map marker SVGs).
 
 # Partial View Extensions
+Some extension methods to render partial views according to particular conventions.
+
+## RenderElement
+**Description:** Renders a partial view from a `IPublishedElement` by convention.\
+Has optional parameters to specify the folder name to look in and pass `ViewData` from the parent view to the partial view.\
+The name of the partial view has to match the document type alias of the `IPublishedElement` (e.g. `FooterAddress` object will look for `FooterAddress.cshtml` partial view).
+
+**Examples:**
+
+Render a specific element using a view in the `Views/Partials/FooterElements` folder:
+```razor
+@{ this.RenderElement(websiteSettings.FooterElements.FirstOrDefault(f => f is FooterAddress), "FooterElements"); }
+```
+
+## RenderElements
+**Description:** Renders partial views from a set of `IPublishedElement` objects by convention.\
+Has optional parameters to specify the folder name to look in.\
+The name of the partial view has to match the document type alias of the `IPublishedElement` (e.g. `MyCustomElement` object will look for `MyCustomElement.cshtml` partial view).
+
+**Examples:**
+
+Render body elements in the order they are added in the CMS, using the partial views inside the "Views/Partials/BodyElements" folder:
+```razor
+@{ this.RenderElements(Model.BodyElements, "BodyElements"); }
+```
 
 # String Extensions
 
