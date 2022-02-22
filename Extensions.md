@@ -125,6 +125,80 @@ Remove the `p` tag that surrounds most Rich Text Editor values in Umbraco:
 ```
 
 # Language Extensions
+A number of extension methods that handle multi-lingual website scenarios.
+
+## TwoLetterInternetSuffix
+**Description:** Overrides two letter ISO language names. Add any missing overrides.
+
+**Examples:**
+
+Get the two letter language code to display in a language dropdown:
+```razor
+<a href="@Model.Url">@Model.GetCulture().TwoLetterInternetSuffix()</a> // renders out as "en" if culture is English, "de" if German, etc.
+```
+
+**Note:** This method is no longer in use as the Umbraco v8 code now can get this out of the box, e.g. `@Model.GetCultureFromDomains()?.Substring(0, 2)`.
+
+## GetLanguageVariants
+**Description:** Returns an ordered sequence of translations of the current page.\
+When compiling a list of languages, it checks for the cultures of all "home pages" in the root.
+There is an overload that takes a specific document type alias of the home page node, otherwise it will use the document type of the rootnode it finds.
+
+**Examples:**
+
+Render a language picker with links to each translated variant of the current page:
+```razor
+<ul>
+  @{
+    foreach (var variant in Model.GetLanguageVariants())
+    {
+      <li><a href="@variant.Url()">@variant.GetCulture().TwoLetterISOLanguageName.ToUpper()</a></li>
+    }
+  }
+</ul>
+```
+
+**Note:** This has now been superseeded by the built-in way of getting language variants in v8:
+```razor
+<ul>
+  @foreach (var variant in Model.GetLanguageVariants())
+  {
+    var variantCulture = variant.GetCultureFromDomains()?.Substring(0, 2);
+    if (Culture != variant.GetCultureFromDomains())
+    {
+      <li><a href="@variant.Url()">@(variantCulture.ToUpper())</a></li>
+    }
+  }
+</ul>
+```
+
+## GetHrefLangPages
+**Description:** Returns an ordered sequence of translations of the current page suitable for using on the link alternate tags.\
+This is a simple version of `GetLanguageVariants` that only returns the relations that include this page.
+
+**Examples:**
+```razor
+<head>
+...
+@{
+  var variants = Model.GetHrefLangPages();
+
+  if (variants.Any())
+  {
+    <link rel="alternate" hreflang="@(Model.GetCultureFromDomains()?.Substring(0,2))" href="@Model.Url(mode: UrlMode.Absolute)" />
+
+    foreach (var variant in variants)
+    {
+      <link rel="alternate" hreflang="@(variant.GetCultureFromDomains()?.Substring(0,2))" href="@variant.Url(mode: UrlMode.Absolute)" />
+    }
+  }
+}
+...
+</head>
+```
+
+**Note:**
+This method is intended for use on multi-lingual sites where each language has its own set of nodes (e.g. Home, Home - DE, Home - FR), rather than a single set of nodes that use Umbraco's variant properties.
 
 # Media Extensions
 
