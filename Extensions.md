@@ -97,6 +97,17 @@ var currentPage = ConfigurationExtensions.GetAssignedContentItem();
 **Note:** This method is not really used anymore and it's generally better to use the built-in property from Umbraco: `Umbraco.AssignedContentItem`.
 
 # Date Extensions
+Contains extensions to format `DateTime` objects.
+
+## ToSuffixString
+**Description:** Datetime formatter that also handles suffixes (th, st, nd and rd). Use 'nn' or 'NN' for the suffix token.
+
+**Examples:**
+
+Display a date with the suffix added to the day:
+```c#
+@Model.DisplayDate.ToSuffixString("ddNN MMMM yyyy") // will display as "22nd February 2022"
+```
 
 # HtmlString Extensions
 
