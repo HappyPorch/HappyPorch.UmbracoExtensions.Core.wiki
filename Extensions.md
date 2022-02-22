@@ -110,6 +110,19 @@ Display a date with the suffix added to the day:
 ```
 
 # HtmlString Extensions
+Extension methods to modify an `HtmlString` instance.
+
+## RemoveSurroundingTag
+**Description:** Removes the first surrounding tag of the HTML string.
+
+**Examples:**
+
+Remove the `p` tag that surrounds most Rich Text Editor values in Umbraco:
+```razor
+<div>
+  @Model.Text.RemoveSurroundingTag("p") // will render "<p>Lorem ipsum dolor sit amet</p>" just as "Lorem impsum dolor sit amet"
+</div>
+```
 
 # Language Extensions
 
