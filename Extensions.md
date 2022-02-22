@@ -372,12 +372,54 @@ The name of the partial view has to match the document type alias of the `IPubli
 
 **Examples:**
 
-Render body elements in the order they are added in the CMS, using the partial views inside the "Views/Partials/BodyElements" folder:
+Render body elements in the order they are added in the CMS, using the partial views inside the `Views/Partials/BodyElements` folder:
 ```razor
 @{ this.RenderElements(Model.BodyElements, "BodyElements"); }
 ```
 
 # String Extensions
+Extension methods to modify a `string` object.
+
+## GetStringSplitByLines
+**Description:** Gets the contents of a textarea in a list split by line breaks in an array.
+
+**Examples:**
+
+Get a list of email addresses that were entered in a textarea in the CMS with one address per line:
+```c#
+var toEmails = formComponent.EmailTo.GetStringSplitByLines();
+```
+
+## ShowTextWithLineBreaks
+**Description:** Turns line breaks in regular text into html markup with line breaks and returns an `IHtmlString` object.
+
+**Examples:**
+
+Show address entered in a textarea in the CMS with each line on a different line in the HTML:
+```razor
+<div class="address">
+  @Model.Address.ShowTextWithLineBreaks() // will render "1 Test Street\nTest Town" as "1 Test Street<br />Test Town"
+</div>
+```
+
+## ReplaceSquareBracketsWithTag
+**Description:** Replaces text between square brackets with specified HTML tags.
+Has parameter to specify which tag to use and an optional parameter to pass additional HTML attributes for the wrapping tag.
+
+**Examples:**
+
+Render heading with some text in bolder font:
+```razor
+<h2>@Model.Heading.ReplaceSquareBracketsWithTag("strong")</h2> // renders "Lorem ipsum [dolor] sit amet" as <h2>Lorem ipsum <strong>dolor</strong> sit amet</h2>
+```
+
+Render heading with some text in `span` with a CSS class:
+```razor
+<h2>@Model.Heading.ReplaceSquareBracketsWithTag("span", "class=\"highlight\"")</h2> // renders "Lorem ipsum [dolor] sit amet" as <h2>Lorem ipsum <span class="highlight">dolor</span> sit amet</h2>
+```
+
+
+## 
 
 # UmbracoHelper Extensions
 
