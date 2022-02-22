@@ -418,10 +418,31 @@ Render heading with some text in `span` with a CSS class:
 <h2>@Model.Heading.ReplaceSquareBracketsWithTag("span", "class=\"highlight\"")</h2> // renders "Lorem ipsum [dolor] sit amet" as <h2>Lorem ipsum <span class="highlight">dolor</span> sit amet</h2>
 ```
 
-
-## 
-
 # UmbracoHelper Extensions
+Extension methods for the `UmbracoHelper` instance available on each page.
+
+## Coalesce
+**Description:** Returns either the first string when not empty, otherwise the second string.
+
+**Examples:**
+
+Display local property or fall back to global property:
+```razor
+@Umbraco.Coalesce(Model.Heading, websiteSettings.GlobalHeading)
+```
+
+**Note:** it's advised to now use the built-in `Html.Coalesce` extension method instead which does the same thing.
+
+## GetFileHash
+**Description:** Gets SHA256 file hash for the specified file.\
+Used to add a hash to the static assets URLs to clear the browser cache.
+
+**Examples:**
+
+Add hash as querystring to static CSS bundle file:
+```razor
+<link href="assets/css/main.css?hash=@Umbraco.GetFileHash("/assets/css/main.css")" /> // renders href as "/assets/css/main.css?hash=DA1CC0B5FB4E777FE556FB8D61168C"
+```
 
 # Url Extensions
 
