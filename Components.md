@@ -13,4 +13,11 @@ When the `Website Settings` or `Error Page` nodes are saved and/or published thi
   - Create a `404.aspx` and `500.aspx` file that contains some code to load the correct HTML content when serving that file based on the request domain (to handle multi-domain sites).
   - Create `404-[home node name].html` and `500-[home node name].html` files for each `Error Page` that contain the static rendered HTML for the error pages to allow them to be served by IIS even when there is a DB or Umbraco error happening.
 
-# 
+# ImageProcessorComponent
+Registers a `ValidatingRequest` event handler for `ImageProcessor` that deals with removing "empty" querystring values before passing it on for actual processing. This is to prevent `ImageProcessor` from creating duplicate image crops in the cache if the same image is requested with a different timestamp appended to the querystring (which sometimes happens with the equalizer JS code in the Foundation frontend framework).
+
+# MediaDeletionComponent
+When deleting a media item this component will rename the associated file by prepending it with `deleted--`. This to prevent any deleted media item (that still sits in the recycle bin) from being indexed by search crawlers.\
+When a deleted media item is restored it will remove the prefix again from the filename so the media item will be working again like before.
+
+#
