@@ -1,1 +1,2 @@
--
+The technical manual is included as a dashboard in the Settings section of the CMS and will display all document types, including properties, allowed Nested Content doc types and allowed child node doc types.\
+The dashboard is intended to be used by people writing user manuals for the editors using the CMS, so the content is fairly technical and not intended to be editor-facing.
