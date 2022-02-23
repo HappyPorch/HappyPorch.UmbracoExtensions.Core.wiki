@@ -49,3 +49,11 @@ public ActionResult Submit(JobApplicationFormViewModel model, IEnumerable<HttpPo
   ...
 }
 ```
+
+# ErrorPageService
+Service class used to generate the static error pages that are generated in the `ErrorPagesComponent`.\
+Is only used within this package, so no need to integrate it separately on a site build.
+
+# SiteMapService
+Service class used to generate the XML sitemap content that is used in the `SiteMapController`.\
+Is only used within this package, so no need to integrate it separately on a site build.
