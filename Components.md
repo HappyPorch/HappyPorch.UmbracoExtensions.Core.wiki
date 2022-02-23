@@ -20,4 +20,11 @@ Registers a `ValidatingRequest` event handler for `ImageProcessor` that deals wi
 When deleting a media item this component will rename the associated file by prepending it with `deleted--`. This to prevent any deleted media item (that still sits in the recycle bin) from being indexed by search crawlers.\
 When a deleted media item is restored it will remove the prefix again from the filename so the media item will be working again like before.
 
-#
+# RemoveDashboardComponent
+Removes one of the default dashboards (Content Dashboard) from the Umbraco site as we don't want to show that content to CMS users.
+
+# RoutingComponent
+Registers a few default routes that are used by the [[controllers|Controllers]] in this package.
+
+# SubscribeToEditorModelEventsComposer
+Registers a `EditorModelEventManager.SendingContentModel` event handler that will deal with hiding certain tabs for non-admin users, hide certain properties for specfic users groups (based on the property description containing a placeholder like `[HideForEditors]`).
