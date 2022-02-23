@@ -30,3 +30,35 @@ public ActionResult Submit(ContactFormViewModel model)
 
   ...
 ```
+
+# RecaptchaHtmlHelper
+Contains some extension methods for the `HtmlHelper` class to include any ReCaptcha scripts on a page.
+
+## reCaptcha
+**Description:** Renders the `div` element with the `data-sitekey` attribute containing the site's API key.\
+Has an optional parameter to also render the ReCaptcha JS script tag (defaults to `true`).
+The API's site key for this should be defined in the `web.config` in `appSettings` under the key `RecaptchaSiteKey`.
+
+**Examples:**
+
+Render ReCapthca tag on a form page (with the script being included elsewhere using the `reCaptchaScript` method):
+```razor
+@using (Html.BeginUmbracoForm<ContactFormController>("Submit", FormMethod.Post))
+{
+  ...
+
+  @Html.reCaptcha(false)
+
+  <button type="submit">Submit</button>
+}
+```
+
+## reCaptchaScript
+**Description:** Renders the ReCaptcha JS script tag only.
+
+** Examples:**
+
+Render ReCaptcha JS script:
+```razor
+@Html.reCaptchaScript() // renders <script type="text/javascript" src="https://www.google.com/recaptcha/api.js"></script>
+```
