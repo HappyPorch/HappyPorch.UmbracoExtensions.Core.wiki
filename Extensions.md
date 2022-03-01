@@ -300,6 +300,20 @@ Get the cropped image URL for a background image:
 </div>
 ```
 
+Render a lazily loaded responsive image (where the `GetCroppedImage` extension method cannot be used):
+```razor
+<img data-srcset="
+  @Model.Image.GetCroppedImageUrl("300x200") 300w,
+  @Model.Image.GetCroppedImageUrl("600x400") 600w"
+  data-src="@Model.Image.GetCroppedImageUrl("600x400")"
+  sizes="auto"
+  class="lazy-img"
+  width="600"
+  height="400"
+  alt="@((Model.Image as Image)?.AltText)"
+>
+```
+
 ## GetCroppedImage
 **Description:** Gets the `img` tag with the cropped media item using its alternative text and website's image quality setting (set in Website Settings).\
 Won't render when no image is chosen in the CMS (Media Picker).
